@@ -83,12 +83,12 @@ To save the model after training, uncomment the save block at the bottom of the 
 
 Open `Wiki_Assist_Final.ipynb`. Make sure `roberta_fever_final/` is in the same directory, then run all cells. Two modes are available:
 
-**Batch demo:**
-```python
-demo_claims = ["Minecraft is a popular game."]
-for c in demo_claims:
-    r = fact_check(c)
-    print_result(r)
+#**Batch demo:**
+#```python
+#demo_claims = ["Minecraft is a popular game."]
+#for c in demo_claims:
+#    r = fact_check(c)
+#    print_result(r)
 ```
 
 **Interactive:**
@@ -109,6 +109,6 @@ print_result(r)
 
 ## Known Limitations
 
-- Entity extraction uses a regex heuristic and may miss single-word proper nouns (e.g. "Pluto", "Einstein") or misfire on sentence-initial capitals
-- Verdict quality depends on Wikipedia coverage — obscure claims may return NOT ENOUGH INFO due to sparse retrieval rather than genuine ambiguity
-- The model was trained on FEVER's gold evidence sentences, which are cleaner than real-world Wikipedia text; performance may vary on niche or contested topics
+- May miss capital letter spelling (e.g. "Pluto", "Bryan")
+- Verdict quality depends on Wikipedia coverage, topics with lower coverage may return NOT ENOUGH INFO
+- The model was trained on FEVER's gold evidence sentences, which are cleaner than real-world Wikipedia text, performance may vary.
